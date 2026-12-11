@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09060f">
+<title>LARPOVSKI SHOP</title>
+<style>
+:root{--bg:#09060f;--panel:#120d1c;--purple:#a020ff;--purple2:#6c12d9;--text:#f7f2ff;--muted:#aaa0b8;--line:#6320a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#351052 0,transparent 42%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding:0 0 92px}
+header{padding:24px 18px 14px;text-align:center;border-bottom:1px solid #2b173d}
+.logo{font-size:clamp(25px,7vw,36px);font-weight:1000;letter-spacing:2px;text-shadow:0 0 18px #a020ff}.logo span{color:#b85cff}
+.sub{font-size:11px;letter-spacing:4px;color:#b9a2d0;margin-top:4px}
+main{max-width:760px;margin:auto;padding:16px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 17px}
+.cat{border:1.5px solid var(--purple);background:#10091a;color:white;border-radius:14px;padding:13px 5px;font-weight:800;font-size:14px;box-shadow:0 0 12px #8016d333;cursor:pointer}
+.cat.active{background:linear-gradient(135deg,#7a16d0,#2b0d48);box-shadow:0 0 18px #9c2bff66}
+.banner{border:1px solid #8e27dc;border-radius:18px;padding:20px;background:linear-gradient(110deg,#1d0d2b,#08060d 68%);box-shadow:0 0 18px #8016d344;margin-bottom:22px;position:relative;overflow:hidden}
+.banner:after{content:"✦";position:absolute;right:20px;top:3px;font-size:100px;color:#7f2dc055}
+.banner h1{font-size:28px;line-height:1.05;margin:0 0 8px;position:relative;z-index:1}.banner h1 span{color:#b34cff}.banner p{color:#c6b7d2;margin:0 0 15px;font-size:14px;position:relative;z-index:1}
+.pill{display:inline-block;background:#7d16d9;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 13px}.section-head h2{margin:0;font-size:21px}.section-head small{color:#bb65ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:linear-gradient(160deg,#1b1127,#0d0913);border:1px solid #55217b;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px #0008}
+.art{height:125px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle,#3c1760,#100a18 70%);border-bottom:1px solid #43205d}
+.info{padding:11px}.name{font-weight:800;font-size:15px;min-height:36px}.price{color:#d8b7ff;font-weight:800;margin:8px 0 10px;font-size:14px}
+.buy{width:100%;border:1px solid #a93fff;border-radius:22px;padding:10px;background:linear-gradient(90deg,#4c0d80,#7419b8);color:white;font-weight:800;font-size:14px;cursor:pointer}
+.buy:active,.cat:active{transform:scale(.98)}
+.note{color:#8f849b;font-size:11px;text-align:center;margin:17px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#100b18ee;backdrop-filter:blur(14px);border-top:1px solid #54227a;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav{border:0;background:none;color:#a99db5;font-size:11px;font-weight:700;cursor:pointer}.nav b{display:block;font-size:22px;margin-bottom:3px}.nav.active{color:#c46cff;text-shadow:0 0 10px #8f20dd}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#27113a;border:1px solid #9a36df;border-radius:20px;padding:11px 17px;font-size:13px;display:none;z-index:9;white-space:nowrap}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:155px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♛ LARPOVSKI <span>SHOP</span></div><div class="sub">DIGITAL GOODS • TON • NFT</div></header>
+<main>
+  <div class="categories">
+    <button class="cat active" data-filter="NFT">◇ NFT</button>
+    <button class="cat" data-filter="TON">◈ TON</button>
+    <button class="cat" data-filter="Подарки">🎁 Подарки</button>
+  </div>
+  <section class="banner">
+    <h1>LARPOVSKI<br><span>SHOP</span></h1>
+    <p>Твой цифровой магазин в Telegram</p>
+    <span class="pill">Добро пожаловать →</span>
+  </section>
+  <div class="section-head"><h2 id="heading">Популярное</h2><small id="count">6 товаров</small></div>
+  <section class="grid" id="products"></section>
+  <p class="note">ДЕМО-ВЕРСИЯ • Товары и цены вымышлены, покупки пока отключены</p>
+</main>
+<nav class="bottom">
+  <button class="nav active" data-page="Главная"><b>⌂</b>Главная</button>
+  <button class="nav" data-page="Каталог"><b>▦</b>Каталог</button>
+  <button class="nav" data-page="Корзина"><b>▤</b>Корзина <span id="cart-count"></span></button>
+  <button class="nav" data-page="Профиль"><b>♙</b>Профиль</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const items=[
+ {name:"Premium NFT",category:"NFT",price:"49 TON",icon:"🖼️"},
+ {name:"NFT Mystery Box",category:"NFT",price:"99 TON",icon:"🎴"},
+ {name:"Коллекционный NFT",category:"NFT",price:"25 TON",icon:"💎"},
+ {name:"TON на баланс",category:"TON",price:"25 TON",icon:"💠"},
+ {name:"Набор 100 TON",category:"TON",price:"100 TON",icon:"🪙"},
+ {name:"TON Premium Pack",category:"TON",price:"250 TON",icon:"🔷"},
+ {name:"Подарок Premium",category:"Подарки",price:"15 TON",icon:"🎁"},
+ {name:"Подарок Mystery",category:"Подарки",price:"30 TON",icon:"🎀"},
+ {name:"Королевский подарок",category:"Подарки",price:"50 TON",icon:"👑"}
+];
+let filter="Все",cart=[];
+const products=document.getElementById("products");
+function render(){
+ const shown=filter==="Все"?items:items.filter(x=>x.category===filter);
+ document.getElementById("heading").textContent=filter==="Все"?"Популярное":filter;
+ document.getElementById("count").textContent=shown.length+" товаров";
+ products.innerHTML=shown.map((p,i)=>`<article class="product"><div class="art">${p.icon}</div><div class="info"><div class="name">${p.name}</div><div class="price">${p.price}</div><button class="buy" data-index="${items.indexOf(p)}">Выбрать</button></div></article>`).join("");
+ document.getElementById("cart-count").textContent=cart.length?`(${cart.length})`:"";
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",1800)}
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+products.addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(!b)return;cart.push(items[Number(b.dataset.index)]);render();toast("Добавлено в демо-корзину")});
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));b.classList.add("active");const p=b.dataset.page;if(p==="Корзина")toast(cart.length?`В корзине ${cart.length} товаров`:"Корзина пока пустая");else if(p==="Профиль")toast("Профиль подключим на следующем этапе");else if(p==="Каталог"){filter="Все";document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));render();toast("Показан весь каталог")}else toast("Вы на главной")}));
+render();
+</script>
+</body>
+</html>
